@@ -69,21 +69,11 @@ function Auth({ onAuth }) {
     <div class="card">
       ${mode === 'login' ? html`
         <h2>Welcome back</h2><p class="sub">${lo ? 'Enter the OTP sent to your mobile' : 'Login to your account'}</p>
-        ${err._ && html`<div class="alert">${err._}</div>`}
-        ${!lo ? html`<form onSubmit=${doLogin}>
-          <${Field} label="Email" type="email" value=${f.email} onInput=${set('email')} required />
-          <${Field} label="Password" type="password" value=${f.password} onInput=${set('password')} required />
-          <button class="btn" style="width:100%" disabled=${busy}>${busy ? 'Please wait…' : 'Login'}</button></form>
-        : html`<form onSubmit=${doVerify}><p class="hint" style="margin:0 0 10px">${lo.message}</p>
-          <${Field} label="6-digit OTP" inputmode="numeric" value=${lo.code} onInput=${e => setLo({ ...lo, code: e.target.value.replace(/\D/g, '').slice(0, 6) })} error=${E('code')} required />
-          ${lo.dev_otp && html`<p class="hint">Demo mode: your OTP is <b>${lo.dev_otp}</b> (real SMS is used once an SMS provider is configured).</p>`}
-          <button class="btn" style="width:100%" disabled=${busy || lo.code.length !== 6}>${busy ? 'Verifying…' : 'Verify & login'}</button></form>`}
-        <button class="link" onClick=${() => swap('register')}>New here? Open an account →</button>`
-      : html`
-        <h2>Open your account</h2><p class="sub">Step ${step} of 4 · ${T[step]}</p>
-        <div class="steps">${[1, 2, 3, 4].map(n => html`<i class=${n <= step ? 'on' : ''}></i>`)}</div>
-        ${err._ && html`<div class="alert">${err._}</div>`}
-        ${step === 1 && html`<form onSubmit=${next1}>
+       ${err._ && html`<div class="alert">${err._}</div>`}
+       ${!lo ? html`<form onSubmit=${doLogin}><${Field} label="Email" type="email" value=${f.email} onInput=${set('email')} required /><${Field} label="Password" type="password" value=${f.password} onInput=${set('password')} required /><button class="btn" style="width:100%" disabled=${busy}>${busy ? 'Please wait…' : 'Login'}</button></form>` : html`<form onSubmit=${doVerify}><p class="hint" style="margin:0 0 10px">${lo.message}</p><${Field} label="6-digit OTP" inputmode="numeric" value=${lo.code} onInput=${e => setLo({ ...lo, code: e.target.value.replace(/\D/g, '').slice(0, 6) })} error=${E('code')} required />${lo.dev_otp && html`<p class="hint">Demo mode: your OTP is <b>${lo.dev_otp}</b> (real SMS is used once an SMS provider is configured).</p>`}<button class="btn" style="width:100%" disabled=${busy || lo.code.length !== 6}>${busy ? 'Verifying…' : 'Verify & login'}</button></form>`}
+       <button class="link" onClick=${() => swap('register')}>New here? Open an account →</button>` : html`
+       <h2>Open your account</h2><p class="sub">Step ${step} of 4 · ${T[step]}</p><div class="steps">${[1,2,3,4].map(n => html`<i class=${n <= step ? 'on' : ''}></i>`)}</div>${err._ && html`<div class="alert">${err._}</div>`}
+       ${step === 1 && html`<form onSubmit=${next1}>
           <div class="row2"><${Field} label="First name" value=${f.first_name} onInput=${set('first_name')} error=${E('first_name')} />
           <${Field} label="Last name" value=${f.last_name} onInput=${set('last_name')} error=${E('last_name')} /></div>
           <${Field} label="Email" type="email" value=${f.email} onInput=${set('email')} error=${E('email')} />
